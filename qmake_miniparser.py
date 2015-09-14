@@ -1,6 +1,12 @@
 #
 # qmake mini-parser for config vars
 #
+# Copyright (c) 2015 Tismer Software Consulting
+#
+# This code can be redistributed freely, as long as the authorship
+# of Tismer Software Consulting is kept in this file.
+#
+
 from __future__ import print_function, unicode_literals, division, absolute_import
 
 import sys
@@ -8,9 +14,22 @@ import os
 import re
 import itertools
 import collections
+import subprocess
 
 '''
-We read a file line by line and handle continuations.
+This module reads qmake files and their include files.
+The reason that this module exists is primarily:
+
+There is a windows setting that defaults to "-Zc:wchar_t" in the Qt5 downloads
+for Windows, but for some reason, PySide had since 2011 the default "-Zc:wchar_t-".
+
+To make this choice automatic, after the qmake executable has been set, I thought
+to remove this source of incomprehensible crashes and wrote this little
+interpreter for qmake config files.
+
+Right now, this script is quite primitive and cannot parse all of the qmake settings.
+Therefore, I use it only to figure out, which vrsion of wchar_t was used.
+In the future, this could be the basis of a much more sophisticated qmake perser.
 '''
 
 # this nice piece of code is from Alex Martelli 2009
@@ -31,8 +50,8 @@ class BoolIterator(IteratorWithLookahead):
     def __bool__(self):
         return False if self.lookahead is None else True
     __nonzero__ = __bool__              # python 2.x
-    
-    
+
+
 class SourceFile(object):
     '''
     A source file reads all lines.
@@ -101,8 +120,44 @@ def parse_qmake(initial_fname):
                     curr_file = SourceFile(fname)
                     source_seq = curr_file.parsed_lines()
 
+VARS = {}
+
+def collect_var(line, dic=VARS):
+    '''
+    we are roughly looking for "name = value" or "name += value".
+    Comments should be already filtered.
+    '''
+    pat = r'^\s*(\w+)\s*(\+?)=\s*(.*)$'
+    found = re.match(pat, line)
+    if found:
+        key, addflag, val = found.groups()
+        if addflag:
+            oldval = VARS.get(key, None)
+            if oldval is not None:
+                val = oldval + ' ' + val
+        else:
+            # assert key not in VARS
+            if key in VARS:
+                print('*** duplicate', VARS[key], 'overwrite', val)
+        VARS[key] = val
+
+
 if __name__ == '__main__':
-    startpath = '/Users/tismer/Qt5.4.2/5.4/clang_64/mkspecs/macx-clang/qmake.conf'
+    # startpath = '/Users/tismer/Qt5.4.2/5.4/clang_64/mkspecs/macx-clang/qmake.conf'
+    startpath = '/Users/tismer/Qt5.4.2/5.4/clang_64/mkspecs/win32-msvc2010/qmake.conf'
+    # we need the qmake exe to obtain the QMAKE_SPEC variable.
+    # Then, we use <qmakebin>/../mkspecs/${QMAKE_SPEC}/qmake.conf
+    if len(sys.argv) > 1:
+        qmake_exepath = sys.argv[1]
+        if not os.path.exists(qmake_exepath):
+            raise SystemError("qmake.exe not found at" + qmake_exepath)
+        output = subprocess.check_output([qmake_exepath, '-query'])
+        print(output)
     seq = parse_qmake(startpath)
     for tup in seq:
-        print(*tup)
+        ##print(*tup)
+        collect_var(tup[-1])
+    assert "QMAKE_CFLAGS" in VARS
+    print(VARS["QMAKE_CFLAGS"])
+    import pprint
+    pprint.pprint(VARS)

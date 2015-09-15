@@ -9,7 +9,7 @@ The easiest way to install the dependencies is to get a package manager called [
 Once you have that installed, running this command will install Shiboken and PySide's dependencies
 
 ```sh
-brew install qt5 libxslt libxml2
+brew install qt5 cmake libxslt libxml2
 ```
 
 # Linux
@@ -19,7 +19,7 @@ brew install qt5 libxslt libxml2
 You can get all needed dependencies with `apt-get`:
 
 ```sh
-sudo apt-get install build-essential git qt5-default libxml2 libxslt
+sudo apt-get install build-essential git cmake qt5-default libxml2 libxslt
 ```
 
 Additionally, you'll need to install qt5's libraries:

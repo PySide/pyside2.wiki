@@ -2,6 +2,13 @@ Before you can compile Shiboken and PySide, you'll need to install some things o
 
 # Windows
 
+To get started on Windows you need to install OpenSSL and cmake. OpenSSL can be found [at this site](https://slproweb.com/products/Win32OpenSSL.html). Download the latest cmake from [the downloads page](http://www.cmake.org/download/).
+
+Alternatively, you can get all of the packages from [Chocolatey](). Just run 
+```
+choco install openssl.light && choco install cmake
+```
+
 # Mac OS X
 
 The easiest way to install the dependencies is to get a package manager called [Homebrew](http://brew.sh/)

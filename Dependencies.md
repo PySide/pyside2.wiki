@@ -4,10 +4,16 @@ Before you can compile Shiboken and PySide, you'll need to install some things o
 
 To get started on Windows you need to install OpenSSL and cmake. OpenSSL can be found [at this site](https://slproweb.com/products/Win32OpenSSL.html). Download the latest cmake from [the downloads page](http://www.cmake.org/download/).
 
-Alternatively, you can get all of the packages from [Chocolatey](). Just run 
+Alternatively, you can get all of the packages from [Chocolatey](https://chocolatey.org/). Just run 
 ```
 choco install openssl.light && choco install cmake
 ```
+
+For Qt, you will need to first find your Python version you will be using.
+
+For Python 2.7-3.4, you will need to use the `qt-opensource-windows-x86-msvc2010-Y-Y-Y.exe`, where Y-Y-Y is the version (eg 5.5.0). You can find this in [the Qt archives](https://download.qt.io/archive/qt/)
+
+For Python 3.5, you will need to wait until Qt v5.5.1 is released with a version that will support Visual Studio 2015. 
 
 # Mac OS X
 

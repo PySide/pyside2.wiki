@@ -1,1 +1,0 @@
-this is a simple, temporary test footer, to see where things land on my machine.

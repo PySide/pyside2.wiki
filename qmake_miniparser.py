@@ -24,12 +24,17 @@ There is a windows setting that defaults to "-Zc:wchar_t" in the Qt5 downloads
 for Windows, but for some reason, PySide had since 2011 the default "-Zc:wchar_t-".
 
 To make this choice automatic, after the qmake executable has been set, I thought
-to remove this source of incomprehensible crashes and wrote this little
+to remove this source of incomprehensible compile crashes and wrote this little
 interpreter for qmake config files.
 
 Right now, this script is quite primitive and cannot parse all of the qmake settings.
-Therefore, I use it only to figure out, which vrsion of wchar_t was used.
-In the future, this could be the basis of a much more sophisticated qmake perser.
+Therefore, I use it only to figure out, which version of wchar_t was used.
+In the future, this could be the basis of a much more sophisticated qmake parser.
+
+Update 2015-09-20:
+Recently, I found out that the wchar_t setting was totally correct for Qt4, it
+just had been changed for Qt5. So there is no need to have a parser, we just change it.
+The parser still may make some sense, so I kept it here, for those who are interested.
 '''
 
 # this nice piece of code is from Alex Martelli 2009

@@ -15,15 +15,22 @@ $ cd pyside2-setup
 $ mkdir shibug
 $ cd shibug
 $ cmake ../sources/shiboken2/ -G Xcode  -DQt5_DIR=/usr/local/Cellar/qt5/5.5.0/lib/cmake/Qt5 \
-> -DQt5Xml_DIR=/usr/local/Cellar/qt5/5.5.0/lib/cmake/Qt5Xml \
-> -DQt5XmlPatterns_DIR=/usr/local/Cellar/qt5/5.5.0/lib/cmake/Qt5XmlPatterns
+ -DQt5Xml_DIR=/usr/local/Cellar/qt5/5.5.0/lib/cmake/Qt5Xml \
+ -DQt5XmlPatterns_DIR=/usr/local/Cellar/qt5/5.5.0/lib/cmake/Qt5XmlPatterns
+ -DCMAKE_OSX_DEPLOYMENT_TARGET=10.7
 ```
 After that, you have `shibiken2.xcodeproj` that you can double-click, and the project will open in XCode.
-You then need to make a few adjustments to the project, like setting the deployment target.
+You then need to make a few adjustments to the project, like setting the deployment target if you forgot that
+in the command line.
 
-XXX elaborate here XXX
+When you are asked by XCode, if you want to automatically create targets, refuse to do this. You only need to select
+the single `shiboken` target. Everything dependent will be built for you. Before building,
 
-When you are asked by XCode, if you want to automatically create targets, refuse to do this. You only need to set the single `shiboken` target. Everything dependent will be built for you.
+- open the project navigator
+- select the shiboken project
+- in the info menu you find 'OS X Deployment Target'. Select '10.7'.
+
+Now you can click the triangle button on the left top and build the first time.
 
 ### The second part of the trick is about what you need to enter as parameters:
 

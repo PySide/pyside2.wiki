@@ -24,6 +24,8 @@ Once you have that installed, running this command will install Shiboken and PyS
 ```sh
 brew install qt5 cmake libxslt libxml2
 ```
+* Note: actually, Qt5 works with Homebrew only, because they repaired some includes which are missing.
+  We could add this, too.
 
 # Linux
 

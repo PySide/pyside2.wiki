@@ -1,0 +1,14 @@
+--- sources_qt4/pyside-qt+1.0.9/cmake/Macros/PySideModules.cmake	2011-11-29 15:13:14 +0100
++++ sources_qt5/pyside-qt+1.0.9/cmake/Macros/PySideModules.cmake	2015-02-23 17:57:47 +0100
+@@ -97,9 +97,9 @@
+         try_compile(Q_WORKS ${CMAKE_BINARY_DIR}
+                     ${SRC_FILE}
+                     CMAKE_FLAGS
+-                        "-DLINK_LIBRARIES=${QT_${_module}_LIBRARY}"
++                        "-DLINK_LIBRARIES=${Qt5${_module}_LIBRARIES}"
+                         "-DLINK_DIRECTORIES=${QT_LIBRARY_DIR}"
+-                        "-DINCLUDE_DIRECTORIES=${QT_INCLUDE_DIR};${QT_${_module}_INCLUDE_DIR}"
++                        "-DINCLUDE_DIRECTORIES=${QT_INCLUDE_DIR};${Qt5${_module}_INCLUDE_DIRS}"
+                     OUTPUT_VARIABLE OUTPUT)
+         file(APPEND ${CMAKE_BINARY_DIR}${CMAKE_FILES_DIRECTORY}/CMakeCheckQtClassTest.log ${OUTPUT})
+ 

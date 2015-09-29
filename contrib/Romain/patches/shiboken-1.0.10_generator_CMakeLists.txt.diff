@@ -1,0 +1,27 @@
+--- sources_qt4/shiboken-1.0.10/generator/CMakeLists.txt	2011-11-23 19:34:28 +0100
++++ sources_qt5/shiboken-1.0.10/generator/CMakeLists.txt	2015-02-23 15:58:04 +0100
+@@ -14,7 +14,7 @@
+                     ${APIEXTRACTOR_INCLUDE_DIR}
+                     ${GENERATORRUNNER_INCLUDE_DIR}
+                     ${QT_INCLUDE_DIR}
+-                    ${QT_QTCORE_INCLUDE_DIR})
++                    ${Qt5Core_INCLUDE_DIRS})
+ 
+ add_library(shiboken_generator SHARED ${shiboken_SRC})
+ set_property(TARGET shiboken_generator PROPERTY PREFIX "")
+@@ -22,13 +22,13 @@
+ target_link_libraries(shiboken_generator
+                       ${APIEXTRACTOR_LIBRARY}
+                       ${GENERATORRUNNER_LIBRARY}
+-                      ${QT_QTCORE_LIBRARY})
++                      ${Qt5Core_LIBRARIES})
+ 
+ configure_file(shibokenconfig.h.in "${CMAKE_CURRENT_BINARY_DIR}/shibokenconfig.h" @ONLY)
+ 
+ add_executable(shiboken main.cpp)
+ set_target_properties(shiboken PROPERTIES OUTPUT_NAME shiboken${shiboken_SUFFIX})
+-target_link_libraries(shiboken ${QT_QTCORE_LIBRARY})
++target_link_libraries(shiboken ${Qt5Core_LIBRARIES})
+ 
+ add_dependencies(shiboken shiboken_generator)
+ 

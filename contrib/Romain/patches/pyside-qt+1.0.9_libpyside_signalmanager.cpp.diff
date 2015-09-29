@@ -1,0 +1,11 @@
+--- sources_qt4/pyside-qt+1.0.9/libpyside/signalmanager.cpp	2011-11-29 15:13:14 +0100
++++ sources_qt5/pyside-qt+1.0.9/libpyside/signalmanager.cpp	2015-02-23 14:28:18 +0100
+@@ -538,7 +538,7 @@
+     } else {
+         Shiboken::GilState gil;
+         PyObject* self = (PyObject*)Shiboken::BindingManager::instance().retrieveWrapper(object);
+-        QByteArray methodName = method.signature();
++        QByteArray methodName = method.methodSignature();
+         methodName = methodName.left(methodName.indexOf('('));
+         Shiboken::AutoDecRef pyMethod(PyObject_GetAttrString(self, methodName));
+         SignalManager::callPythonMetaMethod(method, args, pyMethod, false);

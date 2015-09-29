@@ -1,0 +1,12 @@
+--- sources_qt4/pyside-qt+1.0.9/PySide/QtCore/qstring_conversions.h	2011-11-29 15:13:14 +0100
++++ sources_qt5/pyside-qt+1.0.9/PySide/QtCore/qstring_conversions.h	2015-03-02 09:55:12 +0100
+@@ -27,7 +27,7 @@
+             // cast as Py_UNICODE can be a different type
+             return QString::fromUcs4(reinterpret_cast<const uint*>(unicode));
+     #else
+-            return QString::fromUtf16(unicode, PyUnicode_GET_SIZE(pyObj));
++            return QString::fromUtf16(reinterpret_cast<const ushort*>(unicode), PyUnicode_GET_SIZE(pyObj));
+     #endif
+         } else if (Shiboken::String::check(pyObj)) {
+             return QString(Shiboken::String::toCString(pyObj));
+Only in sources_qt5/pyside-qt+1.0.9/PySide/QtCore: typesystem_core - Copie.xml

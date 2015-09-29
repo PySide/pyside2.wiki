@@ -1,0 +1,20 @@
+--- sources_qt4/pyside-qt+1.0.9/libpyside/globalreceiver.cpp	2011-11-29 15:13:14 +0100
++++ sources_qt5/pyside-qt+1.0.9/libpyside/globalreceiver.cpp	2015-02-23 14:29:35 +0100
+@@ -159,7 +159,7 @@
+ 
+     //Disconnect all sources
+     QMetaMethod m = self->m_parent->metaObject()->method(self->m_id);
+-    QByteArray methodName = QByteArray::number(m.methodType()).append(m.signature());
++    QByteArray methodName = QByteArray::number(m.methodType()).append(m.methodSignature());
+     QLinkedList<const QObject*> sources = self->m_refs;
+     foreach(const QObject* src, sources)
+         const_cast<QObject*>(src)->disconnect(self->m_parent, methodName);
+@@ -261,7 +261,7 @@
+     QMetaMethod slot = metaObject()->method(id);
+     Q_ASSERT(slot.methodType() == QMetaMethod::Slot);
+ 
+-    if (strcmp(slot.signature(), RECEIVER_DESTROYED_SLOT_NAME) == 0) {
++    if (strcmp(slot.methodSignature(), RECEIVER_DESTROYED_SLOT_NAME) == 0) {
+         QObject *arg = *(QObject**)args[1];
+ 
+         //avoid hash changes during the destruction

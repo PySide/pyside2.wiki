@@ -1,0 +1,11 @@
+--- sources_qt4/pyside-qt+1.0.9/libpyside/globalreceiverv2.cpp	2011-11-29 15:13:14 +0100
++++ sources_qt5/pyside-qt+1.0.9/libpyside/globalreceiverv2.cpp	2015-02-23 14:30:10 +0100
+@@ -285,7 +285,7 @@
+         m_refs.removeAll(obj); // remove all refs to this object
+         decRef(); //remove the safe ref
+     } else {
+-        bool isShortCuit = (strstr(slot.signature(), "(") == 0);
++        bool isShortCuit = (strstr(slot.methodSignature(), "(") == 0);
+         Shiboken::AutoDecRef callback(m_data->callback());
+         SignalManager::callPythonMetaMethod(slot, args, callback, isShortCuit);
+     }

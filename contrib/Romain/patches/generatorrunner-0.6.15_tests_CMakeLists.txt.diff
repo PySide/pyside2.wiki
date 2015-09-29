@@ -1,0 +1,19 @@
+--- sources_qt4/generatorrunner-0.6.15/tests/CMakeLists.txt	2011-11-18 21:38:22 +0100
++++ sources_qt5/generatorrunner-0.6.15/tests/CMakeLists.txt	2015-02-23 11:16:46 +0100
+@@ -8,14 +8,14 @@
+     qt4_automoc(${sphinxtabletest_SRC})
+ 
+     include_directories(${QT_INCLUDE_DIR}
+-                        ${QT_QTCORE_INCLUDE_DIR}
++                        ${Qt5Core_INCLUDE_DIRS}
+                         ${CMAKE_CURRENT_BINARY_DIR}
+                         ${qtdoc_generator_SOURCE_DIR})
+ 
+     add_executable(sphinxtabletest ${sphinxtabletest_SRC})
+ 
+     target_link_libraries(sphinxtabletest
+-                        ${QT_QTTEST_LIBRARY}
++                        ${QT5Tets_LIBRARIES}
+                         ${APIEXTRACTOR_LIBRARY}
+                         qtdoc_generator
+                         genrunner)

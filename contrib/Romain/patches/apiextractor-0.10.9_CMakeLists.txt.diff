@@ -1,0 +1,58 @@
+--- sources_qt4/apiextractor-0.10.9/CMakeLists.txt	2011-11-18 19:10:10 +0100
++++ sources_qt5/apiextractor-0.10.9/CMakeLists.txt	2015-02-27 18:50:45 +0100
+@@ -2,8 +2,10 @@
+ project(apiextractor)
+ 
+ cmake_minimum_required(VERSION 2.6)
+-
+-find_package(Qt4 4.5.0 REQUIRED)
++set(CMAKE_AUTOMOC ON)
++find_package(Qt5Core REQUIRED)
++find_package(Qt5Xml REQUIRED)
++find_package(Qt5Test REQUIRED)
+ 
+ find_package(LibXml2 2.6.32)
+ find_package(LibXslt 1.1.19)
+@@ -21,7 +23,8 @@
+ endif()
+ 
+ if(MSVC)
+-    set(CMAKE_CXX_FLAGS "/Zc:wchar_t- /GR /EHsc /DWIN32 /D_WINDOWS /D_SCL_SECURE_NO_WARNINGS")
++    # Qt5 :Use Windows native type for wchar_t by default, not the unsigned short typedef
++    set(CMAKE_CXX_FLAGS "/Zc:wchar_t /GR /EHsc /DWIN32 /D_WINDOWS /D_SCL_SECURE_NO_WARNINGS")
+ elseif(CMAKE_HOST_UNIX)
+     option(ENABLE_GCC_OPTIMIZATION "Enable specific GCC flags to optimize library size and performance. Only available on Release Mode" 0)
+     if(NOT CYGWIN)
+@@ -56,8 +59,10 @@
+ set(apiextractor_SOVERSION ${apiextractor_MAJOR_VERSION}.${apiextractor_MINOR_VERSION})
+ set(QT_USE_QTCORE 1)
+ set(QT_USE_QTXML 1)
+-include(${QT_USE_FILE})
+-add_definitions(${QT_DEFINITIONS})
++include_directories(${Qt5Core_INCLUDE_DIRS}
++                    ${Qt5Xml_INCLUDE_DIRS})
++add_definitions(${Qt5Core_DEFINITIONS})
++add_definitions(${Qt5Xml_DEFINITIONS})
+ add_definitions(-DQT_PLUGIN)
+ add_definitions(-DQT_SHARED)
+ add_definitions(-DRXX_ALLOCATOR_INIT_0)
+@@ -118,8 +123,8 @@
+ 
+ set(LIB_INSTALL_DIR "${CMAKE_INSTALL_PREFIX}/lib${LIB_SUFFIX}" CACHE PATH "The subdirectory relative to the install prefix where libraries will be installed (default is /lib${LIB_SUFFIX})" FORCE)
+ 
+-qt4_add_resources(apiextractor_RCCS_SRC generator.qrc)
+-qt4_automoc(apiextractor_SRC)
++qt5_add_resources(apiextractor_RCCS_SRC generator.qrc)
++# qt5_automoc(apiextractor_SRC)
+ 
+ include_directories(${CMAKE_CURRENT_SOURCE_DIR}
+                     ${CMAKE_CURRENT_BINARY_DIR}
+@@ -130,7 +135,7 @@
+                     )
+ 
+ add_library(apiextractor SHARED ${apiextractor_SRC} ${apiextractor_RCCS_SRC})
+-target_link_libraries(apiextractor ${APIEXTRACTOR_EXTRA_LIBRARIES} ${QT_QTCORE_LIBRARY} ${QT_QTXMLPATTERNS_LIBRARY} ${QT_QTXML_LIBRARY})
++target_link_libraries(apiextractor ${APIEXTRACTOR_EXTRA_LIBRARIES} ${Qt5Core_LIBRARIES} ${Qt5XmlPatterns_LIBRARIES} ${Qt5Xml_LIBRARIES})
+ set_target_properties(apiextractor PROPERTIES VERSION ${apiextractor_VERSION}
+                                               SOVERSION ${apiextractor_SOVERSION}
+                                               OUTPUT_NAME "apiextractor${apiextractor_SUFFIX}"

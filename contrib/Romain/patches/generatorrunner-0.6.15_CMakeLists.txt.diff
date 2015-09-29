@@ -1,0 +1,61 @@
+--- sources_qt4/generatorrunner-0.6.15/CMakeLists.txt	2011-11-18 21:38:22 +0100
++++ sources_qt5/generatorrunner-0.6.15/CMakeLists.txt	2015-02-27 18:50:37 +0100
+@@ -1,8 +1,10 @@
+ project(generatorrunner)
+ 
+ cmake_minimum_required(VERSION 2.6)
+-
+-find_package(Qt4 4.5.0 REQUIRED)
++set(CMAKE_AUTOMOC ON)
++find_package(Qt5Core REQUIRED)
++find_package(Qt5Xml REQUIRED)
++find_package(Qt5Test REQUIRED)
+ find_package(ApiExtractor 0.10.9 REQUIRED)
+ 
+ option(BUILD_TESTS "Build tests." TRUE)
+@@ -11,7 +13,8 @@
+ option(ENABLE_VERSION_SUFFIX "Used to use current version in suffix to generated files. This is used to allow multiples versions installed simultaneous." FALSE)
+ 
+ if(MSVC)
+-    set(CMAKE_CXX_FLAGS "/Zc:wchar_t- /EHsc /DWIN32 /D_WINDOWS /D_SCL_SECURE_NO_WARNINGS")
++    # Qt5 :Use Windows native type for wchar_t by default, not the unsigned short typedef
++    set(CMAKE_CXX_FLAGS "/Zc:wchar_t /EHsc /DWIN32 /D_WINDOWS /D_SCL_SECURE_NO_WARNINGS")
+ else()
+     option(ENABLE_GCC_OPTIMIZATION "Enable specific GCC flags to optimize library size and performance. Only available on Release Mode" 0)
+     if (CMAKE_HOST_UNIX AND NOT CYGWIN)
+@@ -51,20 +54,19 @@
+ 
+ set(generator_plugin_DIR ${LIB_INSTALL_DIR}/generatorrunner${generator_SUFFIX})
+ 
+-add_definitions(${QT_DEFINITIONS})
++add_definitions(${Qt5Core_DEFINITIONS} ${Qt5Xml_DEFINITIONS})
+ 
+ configure_file(generatorrunnerconfig.h.in "${CMAKE_CURRENT_BINARY_DIR}/generatorrunnerconfig.h" @ONLY)
+ 
+ include_directories(${CMAKE_CURRENT_SOURCE_DIR}
+                     ${CMAKE_CURRENT_BINARY_DIR}
+                     ${APIEXTRACTOR_INCLUDE_DIR}
+-                    ${QT_INCLUDE_DIR}
+-                    ${QT_QTCORE_INCLUDE_DIR}
+-                    ${QT_QTXML_INCLUDE_DIR})
++                    ${Qt5Core_INCLUDE_DIRS}
++                    ${Qt5Xml_INCLUDE_DIRS})
+ 
+ add_library(genrunner SHARED generator.cpp)
+ set_target_properties(genrunner PROPERTIES VERSION ${generator_VERSION} DEFINE_SYMBOL GENRUNNER_EXPORTS)
+-target_link_libraries(genrunner ${QT_QTCORE_LIBRARY} ${APIEXTRACTOR_LIBRARY})
++target_link_libraries(genrunner ${Qt5Core_LIBRARIES} ${APIEXTRACTOR_LIBRARY})
+ set_target_properties(genrunner PROPERTIES VERSION ${generator_VERSION}
+                                 SOVERSION ${generator_SOVERSION}
+                                 OUTPUT_NAME genrunner${generator_SUFFIX})
+@@ -74,8 +76,8 @@
+ target_link_libraries(generatorrunner
+                       genrunner
+                       ${APIEXTRACTOR_LIBRARY}
+-                      ${QT_QTCORE_LIBRARY}
+-                      ${QT_QTXML_LIBRARY})
++                      ${QT5Core_LIBRARIES}
++                      ${QT5Xml_LIBRARIES})
+ 
+ # uninstall target
+ configure_file("${CMAKE_CURRENT_SOURCE_DIR}/cmake_uninstall.cmake"

@@ -1,6 +1,6 @@
 --- sources_qt4/pyside-qt+1.0.9/libpyside/dynamicqmetaobject_p.h	2011-11-29 15:13:14 +0100
-+++ sources_qt5/pyside-qt+1.0.9/libpyside/dynamicqmetaobject_p.h	2015-02-28 09:52:27 +0200
-@@ -1,84 +1,93 @@
++++ sources_qt5/pyside-qt+1.0.9/libpyside/dynamicqmetaobject_p.h	2015-02-29 12:31:26 +0200
+@@ -1,84 +1,90 @@
 -/*
 - * This file is part of the PySide project.
 - *
@@ -137,17 +137,14 @@
 +        QMetaMethod::MethodType methodType() const { return m_mtype; }
 +        //Qt5 moc: now we have to store method parameter names, count, type
 +        QList<QByteArray> parameterTypes() const;
-+        QList<QByteArray> parameterNames() const { return m_paramnames; }
 +        int parameterCount() const;
 +        QByteArray name() const;
-+        void setParameterNames(const QList<QByteArray>& value) { m_paramnames = value; }
 +        bool operator==(const MethodData& other) const;
 +
 +    private:
 +        QByteArray m_signature;
 +        QByteArray m_rtype;
 +        QMetaMethod::MethodType m_mtype;
-+        QList<QByteArray> m_paramnames;
 +        static const QByteArray m_emptySig;
 +    };
 +

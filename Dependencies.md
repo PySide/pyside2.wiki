@@ -13,7 +13,7 @@ For Qt, you will need to first find your Python version you will be using.
 
 For Python 2.7-3.4, you will need to use the `qt-opensource-windows-x86-msvc2010-Y-Y-Y.exe`, where Y-Y-Y is the version (eg 5.5.0). You can find this in [the Qt archives](https://download.qt.io/archive/qt/)
 
-For Python 3.5, you will need to wait until Qt v5.5.1 is released with a version that will support Visual Studio 2015. 
+For Python 3.5, you will need to wait until Qt v5.6 is released with a version that will support Visual Studio 2015. 
 
 # Mac OS X
 

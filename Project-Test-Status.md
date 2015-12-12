@@ -1,6 +1,6 @@
 ## Project Status
 
-2015-11-24
+2015-12-12
 
 Currently, we are running the tests by hand, but we want to do automated tests in the near future.
 
@@ -13,12 +13,9 @@ $ make test
 ```
 
 ```
-81% tests passed, 66 tests failed out of 356
-
-Total Test time (real) = 137.67 sec
+78% tests passed, 84 tests failed out of 390
 
 The following tests FAILED:
-	  8 - pysidetest_qvariant_test (Failed)
 	 21 - signals_disconnect_test (Failed)
 	 27 - signals_multiple_connections_test (Failed)
 	 37 - signals_ref06_test (Failed)
@@ -31,6 +28,7 @@ The following tests FAILED:
 	 88 - QtCore_deepcopy_test (Failed)
 	 99 - QtCore_qabstractfileengine_test (Failed)
 	117 - QtCore_qfile_test (Failed)
+	118 - QtCore_qflags_test (Failed)
 	119 - QtCore_qinstallmsghandler_test (Failed)
 	125 - QtCore_qobject_connect_notify_test (Failed)
 	135 - QtCore_qobject_tr_as_instance_test (Failed)
@@ -68,20 +66,38 @@ The following tests FAILED:
 	308 - QtGui_qshortcut_test (Failed)
 	310 - QtGui_qstandarditemmodel_test (Failed)
 	317 - QtGui_qtextedit_signal_test (Failed)
-	328 - QtGui_returnquadruplesofnumbers_test (Failed)
 	333 - QtGui_wrong_return_test (Failed)
 	336 - QtNetwork_basic_auth_test (Failed)
-	343 - QtUiTools_bug_360 (Failed)
-	344 - QtUiTools_bug_376 (Failed)
-	345 - QtUiTools_bug_392 (Failed)
-	346 - QtUiTools_bug_426 (Failed)
-	347 - QtUiTools_bug_552 (Failed)
-	348 - QtUiTools_bug_797 (Failed)
-	349 - QtUiTools_bug_909 (Failed)
-	350 - QtUiTools_bug_913 (Failed)
-	351 - QtUiTools_bug_958 (Failed)
-	352 - QtUiTools_bug_965 (Failed)
-	353 - QtUiTools_bug_1060 (Failed)
-	354 - QtUiTools_uiloader_test (Failed)
-	355 - QtUiTools_ui_test (Failed)
+	347 - QtTest_eventfilter_test (Failed)
+	348 - QtTest_touchevent_test (Timeout)
+	352 - QtUiTools_bug_360 (Failed)
+	353 - QtUiTools_bug_376 (Failed)
+	354 - QtUiTools_bug_392 (Failed)
+	355 - QtUiTools_bug_426 (Failed)
+	356 - QtUiTools_bug_552 (Failed)
+	357 - QtUiTools_bug_797 (Failed)
+	358 - QtUiTools_bug_909 (Failed)
+	359 - QtUiTools_bug_913 (Failed)
+	360 - QtUiTools_bug_958 (Failed)
+	361 - QtUiTools_bug_965 (Failed)
+	362 - QtUiTools_bug_1060 (Failed)
+	363 - QtUiTools_uiloader_test (Failed)
+	364 - QtUiTools_ui_test (Failed)
+	371 - QtScript_qscriptvalue_test (Failed)
+	372 - QtScriptTools_debugger_test (Failed)
+	373 - QtQml_bug_451 (Failed)
+	374 - QtQml_bug_456 (Failed)
+	375 - QtQml_bug_557 (Failed)
+	376 - QtQml_bug_726 (Failed)
+	377 - QtQml_bug_814 (Failed)
+	378 - QtQml_bug_825 (Failed)
+	379 - QtQml_bug_847 (Failed)
+	380 - QtQml_bug_915 (Failed)
+	381 - QtQml_bug_926 (Failed)
+	382 - QtQml_bug_951 (Failed)
+	383 - QtQml_bug_995 (Failed)
+	384 - QtQml_bug_997 (Failed)
+	386 - QtQml_qqmlnetwork_test (Failed)
+	387 - QtQml_qquickview_test (Failed)
+	389 - QtQml_registertype (Failed)
 ```

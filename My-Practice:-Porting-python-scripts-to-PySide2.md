@@ -73,8 +73,7 @@ Solution:
         pysideVersion = PySide.__version__    
     except:    
         import PySide2    
-        pysideVersion = PySide2.__version__    
- 
+        pysideVersion = PySide2.__version__     
     if pysideVersion == '1.2.0' :   
         treeUI.header().setResizeMode(QHeaderView.Fixed)   
         treeUI.header().setResizeMode(TREE_COLUMN_NAME, QHeaderView.Interactive)   

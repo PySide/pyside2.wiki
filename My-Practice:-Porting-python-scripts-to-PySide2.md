@@ -1,6 +1,6 @@
 I wrote down my PySide2 porting notes and hopefully it's helpful for others who need to port PySide2.   
 
-Contents:
+Contents:   
 1. Handle both PySide and PySide2   
 2. Shiboken  
 3. QHBoxLayout QVBoxLayout  

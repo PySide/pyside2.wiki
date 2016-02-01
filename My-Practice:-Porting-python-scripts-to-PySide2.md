@@ -66,7 +66,8 @@ Qt5(PySide2) : http://doc.qt.io/qt-5/qheaderview.html
     void	setSectionResizeMode(ResizeMode mode)   
     void	setSectionResizeMode(int logicalIndex, ResizeMode mode)   
  
-Solution:   
+Solution:    
+
     pysideVersion = '-1'    
     try:    
         import PySide    

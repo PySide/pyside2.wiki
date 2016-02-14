@@ -98,6 +98,6 @@ Solution:
    PySide2 (Qt5): palette = QGuiApplication.palette()
  
 Another workaround:
-palette = self.palette()  #self is widget
-#as you could also find palette() within QWidget class http://doc.qt.io/qt-5/qwidget.html
-#it works for both Qt4 and Qt5.  
+   palette = self.palette()  #self is widget
+   #as you could also find palette() within QWidget class http://doc.qt.io/qt-5/qwidget.html
+   #it works for both Qt4 and Qt5.  

@@ -94,5 +94,10 @@ Qt5:
    QPalette QGuiApplication::palette()   
    http://doc.qt.io/qt-5/qguiapplication.html#palette   
 Solution:   
-   PySide(Qt4): palette = QApplication.palette()   
-   PySide2 (Qt5): palette = self.palette()  #self is widget   
+   PySide(Qt4): palette = QApplication.palette()
+   PySide2 (Qt5): palette = QGuiApplication.palette()
+ 
+Another workaround:
+palette = self.palette()  #self is widget
+#as you could also find palette() within QWidget class http://doc.qt.io/qt-5/qwidget.html
+#it works for both Qt4 and Qt5.  

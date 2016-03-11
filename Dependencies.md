@@ -34,7 +34,7 @@ brew install qt5 cmake libxslt libxml2
 You can get all needed dependencies with `apt-get`:
 
 ```sh
-sudo apt-get install build-essential git cmake qt5-default libxml2 libxslt1.1
+sudo apt-get install build-essential git cmake qt5-default libxml2 libxslt1.1 python-dev
 ```
 
 Additionally, you'll need to install qt5's libraries:

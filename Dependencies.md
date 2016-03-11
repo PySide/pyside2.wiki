@@ -29,7 +29,7 @@ brew install qt5 cmake libxslt libxml2
 
 # Linux
 
-## Ubuntu
+## Ubuntu >= 14.10 (Tested on 16.04)
 
 You can get all needed dependencies with `apt-get`:
 

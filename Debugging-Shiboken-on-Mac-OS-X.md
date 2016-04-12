@@ -19,7 +19,7 @@ $ cmake ../sources/shiboken2/ -G Xcode  -DQt5_DIR=/usr/local/Cellar/qt5/5.5.0/li
  -DQt5XmlPatterns_DIR=/usr/local/Cellar/qt5/5.5.0/lib/cmake/Qt5XmlPatterns
  -DCMAKE_OSX_DEPLOYMENT_TARGET=10.7
 ```
-After that, you have `shibiken2.xcodeproj` that you can double-click, and the project will open in XCode.
+After that, you have `shiboken2.xcodeproj` that you can double-click, and the project will open in XCode.
 You then need to make a few adjustments to the project, like setting the deployment target if you forgot that
 in the command line.
 

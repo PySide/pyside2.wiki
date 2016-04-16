@@ -6,7 +6,8 @@ Currently, we are running the tests by hand, but we want to do automated tests i
 
 Here is the last result of the pyside2 test suite on OS X El Capitan, after issuing the following commands:
 ```
-$ time python3 setup.py build --debug --no-examples --ignore-git --qmake=/usr/local/Cellar/qt5/5.5.1/bin/qmake \
+$ time python3 setup.py build --debug --no-examples --ignore-git \
+  --qmake=/usr/local/Cellar/qt5/5.5.1/bin/qmake \
   --build-tests --jobs=9
 $ pushd pyside_build/py3.4-qt5.5.1-64bit-debug/pyside2
 $ make test

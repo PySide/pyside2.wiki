@@ -1,3 +1,5 @@
+### ATTENTION: This project is deprecated, please refer to PySide2 https://wiki.qt.io/PySide2
+
 Welcome to the pyside2 wiki!
 
 PySide is a Python 2/3 binding for Qt4.  
